@@ -51,8 +51,10 @@
 <iframe id="formFrame"></iframe>
 
 <script>
+  // Microsoft Forms full response URL
   const BASE_FORM_URL = "https://forms.office.com/Pages/ResponsePage.aspx?id=gGVbpc9e4Ey7WKRsYHrmxVyHc6fLJ3tEhyh-0kKF9ppUQlY2MFQ2MzNZTjBVQUIxSE0zNTdQRjVIRi4u";
 
+  // Actual field IDs from your form
   const FORM_FIELD_KEYS = {
     assignmentId: "raf69a843523944f7b374f84455e7e009",
     respondent: "r51ca3c30dacc4e909ee718f12df612a4",
@@ -67,20 +69,22 @@
   let respondent = params.get("respondent");
   let relationship = params.get("relationship");
 
-  // Prompt fallback (for testing)
+  // Prompt fallback (for testing only)
   if (!reviewee) reviewee = prompt("Enter person being reviewed:");
   if (!respondent) respondent = prompt("Enter your name:");
   if (!relationship) relationship = prompt("Enter relationship (Peer, Manager, etc):");
 
+  // Populate banner
   document.getElementById("reviewee").innerText = reviewee || "Not provided";
   document.getElementById("respondent").innerText = respondent || "Not provided";
   document.getElementById("relationship").innerText = relationship || "Not provided";
 
-  // Correct encoding for Microsoft Forms
+  // Standard encoding (leave spaces as %20)
   function encodeValue(value) {
-    return encodeURIComponent(value).replace(/%20/g, "+");
+    return encodeURIComponent(value);
   }
 
+  // Build form URL
   const formUrl = new URL(BASE_FORM_URL);
 
   formUrl.searchParams.set(FORM_FIELD_KEYS.assignmentId, assignmentId);
@@ -88,6 +92,7 @@
   formUrl.searchParams.set(FORM_FIELD_KEYS.reviewee, encodeValue(reviewee));
   formUrl.searchParams.set(FORM_FIELD_KEYS.relationship, encodeValue(relationship));
 
+  // Load form
   document.getElementById("formFrame").src = formUrl.toString();
 </script>
 
